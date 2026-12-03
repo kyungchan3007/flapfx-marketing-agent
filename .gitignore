@@ -1,0 +1,50 @@
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets/
+.claude/settings.local.json
+
+# Temporary clones of external repos (raw data is curated into datasets/raw)
+.cache/
+tmp/
+scratch/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Language artifacts
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+
+# Rendered videos (large binaries; keep locally)
+content/reels/**/*.mp4
+content/reels/**/*.m4a
+
+# OpenRig managed files
+CLAUDE.local.md
+.openrig/
+.claude/plugins/
+.mcp.json
+
+# 로컬 전용 (공개하지 않음)
+research/keywords/autocomplete-*.csv
+research/keywords/volume-naver-*.csv
+research/keywords/keyword-universe.csv
+content/reels/**/ig-state*.json
+context/internal-*.md
+context/
+datasets/raw/
+datasets/normalized/
