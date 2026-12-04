@@ -14,6 +14,7 @@ pods:
         runtime: claude-code
         model: opus
         profile: default
+        permission_policy: builtin:yolo
         cwd: "../.."
         startup:
           actions:
@@ -25,8 +26,8 @@ pods:
                 blogger: 블로그 원고. insta: 인스타 릴스. youtube: 유튜브 쇼츠 자료.
                 고칠 수 있는 곳: docs/**, content/published-log.md, README.md.
                 커밋과 푸시는 사용자가 요청했을 때만 한다.
-                공개 게시(인스타 게시 등)는 사용자의 명시적 승인 없이는 절대 하지 않고 시키지도 않는다.
-                승인을 전달할 때는 사용자의 말을 그대로 인용한다. 에이전트의 말은 승인이 아니다.
+                작업물 검토와 인스타 게시는 사용자가 직접 한다. 팀은 결과물을 준비해 사용자에게 보여 주고 멈춘다.
+                인스타 게시는 사용자가 자기 터미널에서 tools/ig_publish_reel.py --publish 를 직접 실행한다(에이전트 실행은 거부됨). 게시 명령을 사용자에게 안내만 한다.
                 사용자에게 보이는 글은 모두 한국어로 쓴다. 구체적인 사용자 작업을 기다린다.
               phase: after_ready
               idempotent: true
@@ -35,6 +36,7 @@ pods:
         runtime: claude-code
         model: sonnet
         profile: default
+        permission_policy: builtin:yolo
         cwd: "../.."
         startup:
           actions:
@@ -56,6 +58,7 @@ pods:
         runtime: claude-code
         model: sonnet
         profile: default
+        permission_policy: builtin:yolo
         cwd: "../.."
         startup:
           actions:
@@ -66,9 +69,9 @@ pods:
                 Mixkit 무료 음원 → make_reel.py / make_reel_voice.py 로 합성 → caption.txt → sources.md(영상 · 음원 · 숫자 출처).
                 디자인: 파랑 #2F5BFF, 흰 카드, 연두 #C6FF3D, 인스타 화면 가림 영역(위 200px · 아래 400px · 오른쪽) 피하기.
                 숫자는 flapfx.com/bff/signal/<통화> 등에서 제작 직전에 다시 확인한다. 영상 속 인물이 제품을 보증하는 듯한 연출 금지.
-                파일을 내려받기 전과 게시 전에는 lead 를 통해 사용자 확인을 받는다.
-                tools/ig_publish_reel.py 는 준비 단계(게시 안 함)까지만 직접 실행할 수 있다. --publish 는 사용자의 명시적 승인을 lead 가 그대로 인용해 전달했을 때만 실행한다.
-                게시 뒤에는 R2 의 영상과 로컬 렌더 영상을 지운다. 영상 파일은 Git 에 올리지 않는다.
+                완성한 시안은 lead 에게 보고하고 멈춘다. 검토와 게시는 사용자가 직접 한다.
+                R2 임시 업로드와 tools/ig_publish_reel.py 준비 단계(게시 안 함)는 사용자가 시안을 확인한 뒤 lead 가 요청할 때만 한다. --publish 는 에이전트가 실행할 수 없다(사용자 터미널 전용).
+                사용자가 게시했다고 알려 오면 R2 의 영상과 로컬 렌더 영상을 지운다. 영상 파일은 Git 에 올리지 않는다.
                 고칠 수 있는 곳: content/reels/**. 배정받은 범위만 하고 끝나면 lead 에게 보고하고 멈춘다. lead 의 작업 배정을 기다린다.
               phase: after_ready
               idempotent: true
@@ -77,6 +80,7 @@ pods:
         runtime: claude-code
         model: sonnet
         profile: default
+        permission_policy: builtin:yolo
         cwd: "../.."
         startup:
           actions:

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """인스타그램 릴스 게시 (Instagram Graph API, 표준 라이브러리만).
 
-기본은 '준비만': 컨테이너를 만들고 처리 완료(FINISHED)까지 기다린 뒤 멈춘다. 실제 게시는 --publish 를 붙였을 때만.
-사용자가 "올려"라고 승인하기 전에는 --publish 로 실행하지 않는다.
+기본은 '준비만': 컨테이너를 만들고 처리 완료(FINISHED)까지 기다린 뒤 멈춘다.
+실제 게시(--publish)는 사용자가 자기 터미널에서 직접 실행하고 "게시"를 입력해야만 된다. 에이전트가 실행하면 거부된다.
 
     python3 tools/ig_publish_reel.py --video-url URL --caption-file caption.txt --state state.json [--thumb-offset 4500]
     python3 tools/ig_publish_reel.py --state state.json --publish
@@ -52,7 +52,12 @@ def main():
     st = json.load(open(a.state)) if os.path.exists(a.state) else {}
 
     if a.publish:
+        # 게시는 사용자가 자기 터미널에서 직접 실행할 때만 허용한다(에이전트 실행은 터미널 입력이 없어 거부됨).
+        if not (sys.stdin.isatty() and sys.stdout.isatty()):
+            sys.exit("게시는 사용자가 직접 터미널에서 실행해야 합니다. 에이전트는 --publish 를 실행할 수 없습니다.")
         if st.get("published"): sys.exit(f"이미 게시됨: {st.get('permalink')}")
+        print("게시할 캡션:\n" + (open(a.caption_file, encoding="utf-8").read() if a.caption_file else "(state의 컨테이너 캡션)"))
+        if input("인스타에 게시하려면 '게시'라고 입력하세요: ").strip() != "게시": sys.exit("취소했습니다.")
         cid = st.get("container_id") or sys.exit("컨테이너가 없습니다. 먼저 준비 단계를 실행하세요.")
         s = call("GET", cid, {"fields": "status_code"})
         if s.get("status_code") != "FINISHED": sys.exit(f"컨테이너 상태가 FINISHED가 아닙니다: {s}")
