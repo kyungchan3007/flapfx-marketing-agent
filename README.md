@@ -35,6 +35,7 @@ Flapfx의 사용자 유입과 서비스 이용 전환을 위한 전용 AI 마케
 ## 📝 발행한 콘텐츠
 
 - **블로그 · 일본 직구 관세, 150달러 기준과 계산법:** [네이버](https://blog.naver.com/championcom/224502834344), [티스토리](https://anjoliena.tistory.com/156)
+- **블로그 · 항공권 싸게 사는 법:** [티스토리](https://anjoliena.tistory.com/157)
 - **릴스 · 일본 여행 가기 전에, 엔화부터:** [인스타그램](https://www.instagram.com/reel/Dge4n_PKX6Z/)
 - 전체 기록과 다음 점검일은 [`content/published-log.md`](content/published-log.md)에 정리
 
